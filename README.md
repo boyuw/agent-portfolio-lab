@@ -149,3 +149,18 @@ docs/WORKED_EXAMPLE.md  a 3-workflow configuration worked by hand
 ## License
 
 MIT © Boyu Wang.
+
+## Selection certificates (2026-12-24 upgrade)
+
+Selection, certification, and abstention are three different decisions:
+which portfolio to run, what claim the evidence supports, and when the
+evidence is too thin to decide. `src/portfolio_lab/selection_certificate.py`
+records them separately -- a pre-registered eval gate
+(`ADOPT` / `BLOCK` / `ABSTAIN`, where a failed sealed regression case
+blocks even when average accuracy improves, and thin evidence abstains
+rather than soft-passing) plus a certificate that binds claims to named
+evidence, rejects overclaim phrasing, and requires an expiry and an
+explicit `may_not_claim` list. See
+[docs/a16z-upgrade-2026-12-24.md](docs/a16z-upgrade-2026-12-24.md) for
+the rationale, falsifiers, and limits. Synthetic-evidence certificates
+say nothing about real tasks; the label travels with the claim.
